@@ -1,0 +1,361 @@
+body {
+    font-family: Arial;
+    background: #eef5ff;
+    margin: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1e3a8a;
+    color: white;
+    padding: 15px 20px;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+}
+
+.page-wrapper {
+    display: grid;
+    grid-template-columns: 1fr minmax(300px, 1000px) 1fr;
+}
+
+.passport-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.passport-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.passport-right img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.description {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    line-height: 1.5;
+}
+
+.bottom-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.map-container {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#map {
+    height: 320px;
+    border-radius: 10px;
+}
+
+.currency-box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.currency-row {
+    display: flex;
+    gap: 10px;
+}
+
+.currency-row input,
+.currency-row select {
+    flex: 1;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.passport-layout,
+.bottom-layout,
+.stats,
+.description,
+.currency-box,
+.map-container {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.admin-block {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.admin-card {
+    margin-bottom: 30px;
+}
+
+.stats input {
+    width: 100%;
+    margin-top: 5px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.description textarea {
+    width: 100%;
+    min-height: 120px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-size: 14px;
+}
+
+.admin-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.admin-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.form-grid input,
+textarea,
+input[type='file'] {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.full-width {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.admin-card img {
+    width: 100%;
+    border-radius: 10px;
+    align-self: start;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.admin-card > form:last-child {
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    .passport-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.admin-login {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 300px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.login-box input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.admin-block {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.admin-form {
+    display: grid;
+    gap: 10px;
+}
+
+.admin-form input,
+.admin-form textarea {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.admin-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.admin-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.admin-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-card input,
+.admin-card textarea {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.admin-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.sidebar {
+    background: transparent;
+}
+
+.container {
+    padding: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #3b82f6;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background: #2563eb;
+}
+
+.admin-btn {
+    background: #ef4444;
+}
+
+.admin-btn:hover {
+    background: #dc2626;
+}
+
+.card-btn {
+    margin-top: 10px;
+}
+
+#map {
+    height: 300px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .page-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+    }
+}

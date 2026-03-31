@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Passport Site</title>
+        <link rel="stylesheet" href="/static/style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>Рейтинг паспортов</h1>
+            <nav>
+                <a href="/" class="btn">Список</a>
+                <a href="/compare" class="btn">Сравнение</a>
+                <a href="/admin" class="btn admin-btn">Вход</a>
+            </nav>
+        </header>
+
+        <div class="page-wrapper">
+            <aside class="sidebar"></aside>
+
+            <main class="container">{% block content %}{% endblock %}</main>
+
+            <aside class="sidebar"></aside>
+        </div>
+    </body>
+</html>

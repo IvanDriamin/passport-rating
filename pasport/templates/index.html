@@ -1,0 +1,12 @@
+{% extends "base.html" %} {% block content %}
+<div class="grid">
+    {% for p in passports %}
+    <div class="card">
+        <img src="data:image/png;base64,{{p.photo | b64encode}}" />
+        <h3>{{p.country}}</h3>
+        <p>Рейтинг: {{p.ranking}}</p>
+        <a href="/passport/{{p.id}}" class="btn card-btn">Подробнее</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

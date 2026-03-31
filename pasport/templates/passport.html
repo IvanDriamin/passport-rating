@@ -1,0 +1,95 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="passport-layout">
+    <div class="passport-left">
+        <h2>{{passport.country}}</h2>
+
+        <div class="stats">
+            <div>Рейтинг: {{passport.ranking}}</div>
+            <div>Без визы: {{passport.visa_free}}</div>
+            <div>Качество жизни: {{passport.quality_of_life}}</div>
+            <div>Натурализация: {{passport.naturalization_years}} лет</div>
+        </div>
+
+        <p class="description">{{passport.description}}</p>
+    </div>
+
+    <div class="passport-right">
+        <img src="data:image/png;base64,{{passport.photo | b64encode}}" />
+    </div>
+</div>
+
+<div class="bottom-layout">
+    <div class="map-container">
+        <div id="map"></div>
+    </div>
+
+    <div class="currency-box">
+        <h3>Конвертер валют</h3>
+
+        <div class="currency-row">
+            <input id="amount1" placeholder="Amount" />
+            <select id="currency1">
+                <option value="RUB">RUB</option>
+                <option value="{{passport.currency}}">
+                    {{passport.currency}}
+                </option>
+            </select>
+        </div>
+
+        <div class="currency-row">
+            <input id="amount2" placeholder="Result" />
+            <select id="currency2">
+                <option value="{{passport.currency}}">
+                    {{passport.currency}}
+                </option>
+                <option value="RUB">RUB</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="convertCurrency()">Перевести</button>
+    </div>
+</div>
+
+<script src="https://maps.googleapis.com/maps/api/js"></script>
+<script>
+    function initMap() {
+        var location = { lat: 55, lng: 37 };
+        var map = new google.maps.Map(document.getElementById('map'), {
+            zoom: 4,
+            center: location,
+        });
+        new google.maps.Marker({ position: location, map: map });
+    }
+    initMap();
+
+    function convertCurrency() {
+        let amount = document.getElementById('amount1').value;
+        let from = document.getElementById('currency1').value;
+        let to = document.getElementById('currency2').value;
+
+        if (!amount || isNaN(amount)) {
+            alert('Введите число');
+            return;
+        }
+
+        fetch(`https://open.er-api.com/v6/latest/${from}`)
+            .then((res) => res.json())
+            .then((data) => {
+                let rate = data.rates[to];
+
+                if (!rate) {
+                    document.getElementById('amount2').value = 'Ошибка';
+                    return;
+                }
+
+                let result = amount * rate;
+                document.getElementById('amount2').value = result.toFixed(2);
+            })
+            .catch(() => {
+                document.getElementById('amount2').value = 'Ошибка API';
+            });
+    }
+</script>
+
+{% endblock %}

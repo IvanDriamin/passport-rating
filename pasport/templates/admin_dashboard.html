@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+    <head>
+        <title>Passport Site</title>
+        <link rel="stylesheet" href="/static/style.css" />
+    </head>
+    <body>
+        <div class="container">
+            <h2>Админ панель</h2>
+
+            <div class="admin-block">
+                <h3>Добавить паспорт</h3>
+
+                <form
+                    method="post"
+                    action="/admin/add"
+                    enctype="multipart/form-data"
+                >
+                    <div class="form-grid">
+                        <input name="country" placeholder="Страна" />
+                        <input
+                            name="visa_free"
+                            type="number"
+                            placeholder="Безвиз"
+                        />
+
+                        <input
+                            name="ranking"
+                            type="number"
+                            placeholder="Рейтинг"
+                        />
+                        <input
+                            name="quality_of_life"
+                            type="number"
+                            placeholder="Качество жизни"
+                        />
+
+                        <input name="currency" placeholder="Валюта" />
+                        <input
+                            name="naturalization_years"
+                            type="number"
+                            placeholder="Натурализация (лет)"
+                        />
+                    </div>
+
+                    <textarea
+                        name="description"
+                        class="full-width"
+                        placeholder="Описание"
+                    ></textarea>
+
+                    <input type="file" name="photo" class="full-width" />
+
+                    <button class="btn">Добавить</button>
+                </form>
+            </div>
+
+            <h3>Все паспорта</h3>
+
+            <div class="admin-list">
+                {% for p in passports %}
+                <div class="admin-card">
+                    <img src="data:image/png;base64,{{p.photo | b64encode}}" />
+
+                    <form
+                        method="post"
+                        action="/admin/update/{{p.id}}"
+                        enctype="multipart/form-data"
+                    >
+                        <div class="form-grid">
+                            <input name="country" value="{{p.country}}" />
+                            <input
+                                name="visa_free"
+                                type="number"
+                                value="{{p.visa_free}}"
+                            />
+
+                            <input
+                                name="ranking"
+                                type="number"
+                                value="{{p.ranking}}"
+                            />
+                            <input
+                                name="quality_of_life"
+                                type="number"
+                                value="{{p.quality_of_life}}"
+                            />
+
+                            <input name="currency" value="{{p.currency}}" />
+                            <input
+                                name="naturalization_years"
+                                type="number"
+                                value="{{p.naturalization_years}}"
+                            />
+                        </div>
+
+                        <textarea name="description" class="full-width">
+{{p.description}}</textarea
+                        >
+
+                        <input type="file" name="photo" class="full-width" />
+
+                        <div class="admin-actions">
+                            <button class="btn">Сохранить</button>
+                        </div>
+                    </form>
+
+                    <form method="post" action="/admin/delete/{{p.id}}">
+                        <button class="btn admin-btn">Удалить</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </body>
+</html>

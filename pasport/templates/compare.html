@@ -1,0 +1,41 @@
+{% extends "base.html" %} {% block content %}
+
+<h2>Сравнение паспортов</h2>
+
+<form method="get" class="compare-form">
+    <select name="p1">
+        {% for p in passports %}
+        <option value="{{p.id}}">{{p.country}}</option>
+        {% endfor %}
+    </select>
+
+    <select name="p2">
+        {% for p in passports %}
+        <option value="{{p.id}}">{{p.country}}</option>
+        {% endfor %}
+    </select>
+
+    <button class="btn">Сравнить</button>
+</form>
+
+{% if left and right %}
+<div class="compare-layout">
+    <div class="compare-card">
+        <img src="data:image/png;base64,{{left.photo | b64encode}}" />
+        <h3>{{left.country}}</h3>
+        <p>Рейтинг: {{left.ranking}}</p>
+        <p>Без визы: {{left.visa_free}}</p>
+        <p>Качество жизни: {{left.quality_of_life}}</p>
+        <p>Натурализация: {{left.naturalization_years}}</p>
+    </div>
+
+    <div class="compare-card">
+        <img src="data:image/png;base64,{{right.photo | b64encode}}" />
+        <h3>{{right.country}}</h3>
+        <p>Рейтинг: {{right.ranking}}</p>
+        <p>Без визы: {{right.visa_free}}</p>
+        <p>Качество жизни: {{right.quality_of_life}}</p>
+        <p>Натурализация: {{right.naturalization_years}}</p>
+    </div>
+</div>
+{% endif %} {% endblock %}
